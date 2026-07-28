@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECON // OSINT Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <span class="brand-text">RECON<span class="accent">//</span>TOOLKIT</span>
+  </div>
+  <div class="topbar-meta">
+    <span class="dot"></span> SYSTEM ONLINE
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">OPEN-SOURCE INTELLIGENCE</p>
+    <h1>Passive recon,<br>assembled into one dossier.</h1>
+    <p class="hero-sub">Domain infrastructure, public username footprint, and IP intelligence —
+    gathered from open sources only. No exploitation, no active scanning of systems you don't own.</p>
+  </section>
+
+  <section class="console">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-mode="domain">01 — DOMAIN</button>
+      <button class="tab" data-mode="username">02 — USERNAME</button>
+      <button class="tab" data-mode="ip">03 — IP ADDRESS</button>
+      <button class="tab" data-mode="email">04 — EMAIL</button>
+      <button class="tab" data-mode="phone">05 — PHONE</button>
+      <button class="tab" data-mode="profile">06 — FULL PROFILE</button>
+    </div>
+
+    <div class="input-row">
+      <span class="input-prefix" id="inputPrefix">domain@target ~ $</span>
+      <input type="text" id="targetInput" placeholder="example.com" autocomplete="off" spellcheck="false">
+      <button id="scanBtn" class="scan-btn">
+        <span class="btn-label">RUN SCAN</span>
+      </button>
+    </div>
+
+    <div class="shodan-row" id="shodanRow" style="display:none;">
+      <input type="text" id="shodanKey" placeholder="Shodan API key (optional — enriches IP scans)" autocomplete="off" spellcheck="false">
+    </div>
+
+    <p class="error-msg" id="errorMsg"></p>
+  </section>
+
+  <section class="scanning" id="scanningState" style="display:none;">
+    <div class="radar">
+      <div class="radar-sweep"></div>
+      <div class="radar-ring r1"></div>
+      <div class="radar-ring r2"></div>
+      <div class="radar-ring r3"></div>
+    </div>
+    <p class="scanning-text" id="scanningText">GATHERING INTELLIGENCE…</p>
+  </section>
+
+  <section class="history" id="historyPanel" style="display:none;">
+    <p class="history-label">RECENT SCANS</p>
+    <div class="history-list" id="historyList"></div>
+  </section>
+
+  <section class="results" id="results" style="display:none;">
+    <div class="results-header">
+      <h2 id="resultsTitle">07 — DOSSIER</h2>
+      <button id="downloadBtn" class="download-btn">↓ DOWNLOAD REPORT</button>
+    </div>
+    <div id="resultsBody"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Built for educational / authorized reconnaissance use only. Do not run against systems or identities without permission.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
